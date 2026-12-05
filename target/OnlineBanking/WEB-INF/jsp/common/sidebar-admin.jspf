@@ -1,0 +1,47 @@
+<aside class="sidebar" id="appSidebar">
+    <div class="sidebar-brand">
+        <span class="brand-logo">AB</span>
+        <div>
+            <h2><c:out value="${bankName}" default="Apex Trust Bank"/></h2>
+            <span>Administration Console</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section-label">Operations</div>
+        <a class="nav-link ${activeNav eq 'admin-dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard">Admin Dashboard</a>
+        <a class="nav-link ${activeNav eq 'admin-users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">Manage Users</a>
+        <a class="nav-link ${activeNav eq 'admin-accounts' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/accounts">Bank Accounts</a>
+        <a class="nav-link ${activeNav eq 'admin-transactions' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/transactions">Monitor Transactions</a>
+
+        <div class="nav-section-label">Analytics &amp; Config</div>
+        <a class="nav-link ${activeNav eq 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports">Reports &amp; Statistics</a>
+        <a class="nav-link ${activeNav eq 'admin-settings' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/settings">System Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <span class="user-name"><c:out value="${sessionScope.fullName}"/></span>
+            <span class="user-role">@<c:out value="${sessionScope.username}"/> &bull; Administrator</span>
+        </div>
+        <form action="${pageContext.request.contextPath}/logout" method="post">
+            <input type="hidden" name="_csrf" value="${fn:escapeXml(csrfToken)}">
+            <button type="submit" class="btn-logout">Sign Out</button>
+        </form>
+    </div>
+</aside>
+<div class="main-content">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Menu">&#9776;</button>
+            <h1 class="topbar-title"><c:out value="${pageTitle}" default="Admin Console"/></h1>
+        </div>
+        <div class="topbar-meta">
+            Administrator: <strong><c:out value="${sessionScope.username}"/></strong>
+        </div>
+    </header>
+    <div class="page-body">
+        <c:if test="${not empty successMessage}">
+            <div class="alert alert-success"><c:out value="${successMessage}"/></div>
+        </c:if>
+        <c:if test="${not empty errorMessage}">
+            <div class="alert alert-error"><c:out value="${errorMessage}"/></div>
+        </c:if>

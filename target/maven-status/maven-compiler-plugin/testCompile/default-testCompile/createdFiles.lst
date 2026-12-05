@@ -1,0 +1,5 @@
+com\onlinebanking\TestDatabaseHelper.class
+com\onlinebanking\AdminServiceTest.class
+com\onlinebanking\SecurityAndServletTest.class
+com\onlinebanking\BankingServiceTest.class
+com\onlinebanking\AuthServiceTest.class

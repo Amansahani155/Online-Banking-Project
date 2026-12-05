@@ -1,0 +1,51 @@
+<aside class="sidebar" id="appSidebar">
+    <div class="sidebar-brand">
+        <span class="brand-logo">AB</span>
+        <div>
+            <h2><c:out value="${bankName}" default="Apex Trust Bank"/></h2>
+            <span>Customer Portal</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link ${activeNav eq 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/dashboard">Dashboard</a>
+        <a class="nav-link ${activeNav eq 'accounts' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/accounts">Accounts &amp; Open New</a>
+        <a class="nav-link ${activeNav eq 'transactions' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/transactions">Transaction History</a>
+
+        <div class="nav-section-label">Banking Actions</div>
+        <a class="nav-link ${activeNav eq 'deposit' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/deposit">Deposit Funds</a>
+        <a class="nav-link ${activeNav eq 'withdraw' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/withdraw">Withdraw Funds</a>
+        <a class="nav-link ${activeNav eq 'transfer' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/transfer">Transfer Money</a>
+
+        <div class="nav-section-label">Security &amp; Settings</div>
+        <a class="nav-link ${activeNav eq 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/profile">My Profile</a>
+        <a class="nav-link ${activeNav eq 'password' ? 'active' : ''}" href="${pageContext.request.contextPath}/customer/change-password">Change Password</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <span class="user-name"><c:out value="${sessionScope.fullName}"/></span>
+            <span class="user-role">@<c:out value="${sessionScope.username}"/> &bull; Customer</span>
+        </div>
+        <form action="${pageContext.request.contextPath}/logout" method="post">
+            <input type="hidden" name="_csrf" value="${fn:escapeXml(csrfToken)}">
+            <button type="submit" class="btn-logout">Sign Out</button>
+        </form>
+    </div>
+</aside>
+<div class="main-content">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Menu">&#9776;</button>
+            <h1 class="topbar-title"><c:out value="${pageTitle}" default="Customer Banking"/></h1>
+        </div>
+        <div class="topbar-meta">
+            Signed in as <strong><c:out value="${sessionScope.username}"/></strong>
+        </div>
+    </header>
+    <div class="page-body">
+        <c:if test="${not empty successMessage}">
+            <div class="alert alert-success"><c:out value="${successMessage}"/></div>
+        </c:if>
+        <c:if test="${not empty errorMessage}">
+            <div class="alert alert-error"><c:out value="${errorMessage}"/></div>
+        </c:if>
